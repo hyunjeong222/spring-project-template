@@ -38,7 +38,7 @@ Spring Boot + MySQL 개인 프로젝트를 시작할 때 쓰는 기본틀이다.
 3. 테스트의 Testcontainers MySQL을 `docker-compose.yml`과 같은 이미지(`mysql:8.4`), 문자셋(`utf8mb4`), 타임존으로 맞춘다.
 4. Windows에서 프로젝트를 만들었으면 첫 커밋 전에 `git update-index --chmod=+x gradlew`를 실행한다. Windows에서는 `gradlew`에 실행 권한이 붙지 않아, Linux에서 도는 CI가 `Permission denied`로 실패한다.
 5. `README.md`를 프로젝트 소개로 새로 쓴다.
-6. 레포에 `dev` 브랜치를 만들고, 이슈 라벨을 만든다(템플릿으로 만든 레포에는 라벨이 복사되지 않는다).
+6. 레포에 `dev` 브랜치를 만들어 GitHub 설정에서 기본 브랜치로 지정하고(`gh repo edit --default-branch dev`), 이슈 라벨을 만든다(템플릿으로 만든 레포에는 라벨이 복사되지 않는다).
    ```bash
    gh label create "type: feat" --color 0E8A16 --description "새 기능"
    gh label create "type: bug" --color D73A4A --description "버그 수정"
