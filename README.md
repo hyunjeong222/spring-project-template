@@ -35,9 +35,10 @@ Spring Boot + MySQL 개인 프로젝트를 시작할 때 쓰는 기본틀이다.
 
 1. `CLAUDE.md`의 `<...>` 자리를 채운다(프로젝트 이름, 기술 버전, 패키지, 노션 페이지).
 2. `application.yaml`의 `spring.application.name`과 `.env.example`의 DB 이름·계정을 프로젝트에 맞게 바꾼다.
-3. 테스트의 Testcontainers MySQL 이미지를 `docker-compose.yml`과 같은 `mysql:8.4`로 고정한다.
-4. `README.md`를 프로젝트 소개로 새로 쓴다.
-5. 레포에 `dev` 브랜치를 만들고, 이슈 라벨을 만든다(템플릿으로 만든 레포에는 라벨이 복사되지 않는다).
+3. 테스트의 Testcontainers MySQL을 `docker-compose.yml`과 같은 이미지(`mysql:8.4`), 문자셋(`utf8mb4`), 타임존으로 맞춘다.
+4. Windows에서 프로젝트를 만들었으면 첫 커밋 전에 `git update-index --chmod=+x gradlew`를 실행한다. Windows에서는 `gradlew`에 실행 권한이 붙지 않아, Linux에서 도는 CI가 `Permission denied`로 실패한다.
+5. `README.md`를 프로젝트 소개로 새로 쓴다.
+6. 레포에 `dev` 브랜치를 만들고, 이슈 라벨을 만든다(템플릿으로 만든 레포에는 라벨이 복사되지 않는다).
    ```bash
    gh label create "type: feat" --color 0E8A16 --description "새 기능"
    gh label create "type: bug" --color D73A4A --description "버그 수정"
@@ -47,4 +48,4 @@ Spring Boot + MySQL 개인 프로젝트를 시작할 때 쓰는 기본틀이다.
    gh label create "type: test" --color FBCA04 --description "시험"
    gh label create "type: design" --color D4C5F9 --description "디자인"
    ```
-6. ADR 민감정보 검사 훅에 쓰이는 `jq`가 설치돼 있는지 확인한다.
+7. ADR 민감정보 검사 훅에 쓰이는 `jq`가 설치돼 있는지 확인한다.
